@@ -1,0 +1,279 @@
+/* === LAYOUT PRINCIPAL === */
+.tela {
+    display: flex;
+    flex-direction: row;
+    background-color: #0f0f1a;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.calendario {
+    flex: 1;
+    min-width: 0;       /* CRÍTICO: evita que o calendário ultrapasse o flex container */
+    height: 100vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Faz o componente rbc-calendar preencher toda a altura disponível */
+.calendario .rbc-calendar {
+    flex: 1;
+    min-height: 0;
+}
+
+.toolbar {
+    width: 300px;
+    min-width: 280px;
+    max-width: 320px;
+    height: 100vh;
+    color: #ffffff;
+    background-color: #111122;
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* === RESPONSIVIDADE MOBILE (≤ 768px) === */
+@media (max-width: 768px) {
+    .tela {
+        flex-direction: column;
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .toolbar {
+        width: 100%;
+        min-width: unset;
+        max-width: unset;
+        height: auto;
+        min-height: unset;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        flex-shrink: unset;
+    }
+
+    .calendario {
+        height: 75vh;
+        min-height: 500px;
+        width: 100%;
+        overflow: auto;
+    }
+
+    .toolbar-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .mesAno {
+        width: 100%;
+        font-size: 1.1rem !important;
+    }
+
+    .dirtop {
+        width: 100%;
+        justify-content: flex-start !important;
+        padding-right: 0 !important;
+    }
+
+    .rbc-toolbar {
+        font-size: 14px !important;
+        flex-wrap: wrap;
+        gap: 4px;
+        height: auto !important;
+        padding: 8px 4px;
+    }
+
+    .rbc-btn-group button {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+    }
+}
+
+/* === HEADER / TOOLBAR DO CALENDÁRIO === */
+.toolbar-container {
+    display: flex;
+    height: 60px;
+    align-items: center;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.mesAno {
+    flex: 1;
+    color: #f3f3f3;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.dirtop {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* === MODAL OVERLAY === */
+.modal-backdrop-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* === CALENDÁRIO (react-big-calendar) === */
+.rbc-calendar {
+    background-color: #0f0f1a;
+    color: #eee;
+}
+
+.rbc-toolbar {
+    height: 60px;
+    color: #bbb;
+    font-size: 18px;
+    padding: 0 16px;
+    margin-bottom: 0;
+}
+
+.rbc-btn-group > button {
+    border: 0;
+}
+
+.rbc-toolbar button {
+    color: #cecece;
+    border: 1px solid #cccccc4f;
+}
+
+.rbc-toolbar button:active,
+.rbc-toolbar button.rbc-active {
+    background-color: #56565686;
+    border-color: #bbb;
+    color: #fff;
+}
+
+/* Linhas */
+.rbc-month-view {
+    border-color: #eeeeee1a;
+    flex: 1;
+}
+
+.rbc-month-row + .rbc-month-row {
+    border-color: #dddddd25;
+}
+
+.rbc-day-bg + .rbc-day-bg {
+    border-color: #dddddd25;
+}
+
+/* Header dias da semana */
+.rbc-header {
+    color: #eeeeeecc;
+    border-color: #dddddd25;
+    padding: 8px 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rbc-header + .rbc-header {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-color: #dddddd25;
+}
+
+.rbc-off-range-bg {
+    background-color: #0d0d1a;
+}
+
+.rbc-today {
+    background-color: #1a1a35;
+}
+
+.rbc-button-link {
+    margin: 5px;
+    font-size: 13px;
+    color: #eeeeeee5;
+}
+
+.rbc-off-range .rbc-button-link {
+    color: #eeeeee30;
+}
+
+.rbc-now .rbc-button-link {
+    background-color: #f15550;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rbc-time-content,
+.rbc-time-content > .rbc-day-slot,
+.rbc-timeslot-group,
+.rbc-time-slot {
+    color: #bbb;
+    border-color: #b0b0b020;
+}
+
+.rbc-day-slot .rbc-time-slot {
+    border-top: 1px solid #c8c8c80a;
+}
+
+/* Agenda */
+.rbc-agenda-content,
+.rbc-agenda-view {
+    color: #aaa;
+}
+
+.rbc-agenda-date-cell,
+.rbc-agenda-time-cell {
+    background-color: #0f0f1a;
+}
+
+.rbc-agenda-event-cell {
+    border-radius: 20px;
+    font-weight: bold;
+    color: #e0e0e0;
+}
+
+/* Evento hover */
+.rbc-event:hover {
+    filter: brightness(1.15);
+}
+
+/* Mês/Semana/Agenda views */
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view {
+    background-color: #0f0f1a;
+    color: #eee;
+}
+
+/* Time view header */
+.rbc-time-view .rbc-header {
+    border-color: #dddddd25;
+}
+
+.rbc-time-header-content {
+    border-color: #dddddd25;
+}
+
+.rbc-time-gutter .rbc-timeslot-group {
+    border-color: #b0b0b020;
+}
